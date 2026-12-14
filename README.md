@@ -14,7 +14,7 @@ A multilingual, jurisdiction-aware cultural discovery app for literature, music,
 - **Wikimedia Commons file-level media finder** for audio, video and images explicitly labelled Public Domain or CC0, with preview controls. Quick searches are provided for classical recordings and historical speeches. Media does not autoplay; users must press play.
 - **Local work alerts** saved in the browser for selected works. These are not push/email notifications and require the user to revisit the site.
 - **GitHub project follow link** for release updates. A true email newsletter is not connected yet: it needs a provider, verified sender domain, privacy policy and subscription endpoint.
-- Save works, export CSV, download/restore JSON backup, and a conservative rights-term estimator.
+- Save works, export CSV (including creator biographies, work context, trivia and editorial source links), download/restore JSON backup, and a conservative rights-term estimator.
 
 ## Connected catalogues and limitations
 This is a **federated search across selected public APIs**, not a search engine for every website on the internet. Search results depend on each provider's API, language coverage, availability, rate limits and CORS policy. A source may be unavailable or return incomplete metadata.
