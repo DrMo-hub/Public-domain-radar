@@ -5,7 +5,7 @@ A multilingual, jurisdiction-aware cultural discovery app for literature, music,
 ## Current features
 - Featured Arabic-language classics include *المقدمة*, *كتاب الحيوان* and *كليلة ودمنة*. Russian-language classics include *Война и мир*, *Преступление и наказание* and *Евгений Онегин*. These original-language records help demonstrate Arabic and Russian search; modern translations and editions remain separate rights layers.
 - **25 featured records** across literature, music, film and art. These are examples, not the catalogue limit.
-- **International territory selector** covering the 22 Arab League countries and Asian sovereign states, including Russia. Countries without a verified ruleset are deliberately marked **Needs verification** rather than inheriting U.S. or European assumptions.
+- **International territory selector** covering the 22 Arab League countries and Asian country and territory selectors, including Russia. Countries without a verified ruleset are deliberately marked **Needs verification** rather than inheriting U.S. or European assumptions.
 - **Russian rights estimator** for ordinary identified-author works using the general life-plus-70 rule. It flags co-authorship, wartime extensions, rehabilitation, anonymous/pseudonymous and posthumous publication issues for manual review.
 - **Federated multilingual search** across Project Gutenberg, Open Library, Internet Archive, Library of Congress, Wikimedia Commons and Wikidata. Search can be entered in Arabic, Russian, English and other source-supported languages.
 - **Live autocomplete** for the featured catalogue and Open Library bibliographic suggestions.
@@ -28,7 +28,7 @@ The search interface accepts Arabic and Russian queries, and the Wikidata adapte
 ## Automation and machine learning
 The current application is a static TypeScript/Vite front end with live API adapters, basic result normalization, deduplication and source-aware ranking/display. It does **not** yet run a trained machine-learning model or a background web crawler. Claiming otherwise would be misleading.
 
-A safe production ingestion system should be a separate server-side TypeScript service:
+A safe production ingestion system should be a separate server-side TypeScript service. The detailed design is in [docs/INGESTION-ARCHITECTURE.md](docs/INGESTION-ARCHITECTURE.md).
 1. scheduled connectors fetch metadata only from documented APIs and permitted datasets;
 2. normalize multilingual titles, creators, dates, identifiers and source links;
 3. deduplicate records using identifiers and fuzzy title/creator matching;
