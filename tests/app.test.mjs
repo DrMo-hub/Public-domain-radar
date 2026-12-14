@@ -13,7 +13,7 @@ test('all main product features are present', () => {
 });
 
 test('curated catalogue and expanded collection are present', () => {
-  const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna','dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','heebie-jeebies','black-bottom-stomp'];
+  const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna','dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','heebie-jeebies','black-bottom-stomp','dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931'];
   for (const id of ids) {
     assert.ok(html.includes("id:'" + id + "'") || html.includes("makeLifeRecord('" + id + "'") || html.includes("make2027Candidate('" + id + "'") || html.includes("make2027Recording('" + id + "'"), 'Missing catalogue item: ' + id);
   }
@@ -39,9 +39,9 @@ test('international discovery and language support are present', () => {
 });
 
 test('every featured work has researched creator, work context, trivia and a source', () => {
-  const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna','dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','heebie-jeebies','black-bottom-stomp'];
+  const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna','dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','heebie-jeebies','black-bottom-stomp','dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931'];
   for (const id of ids) assert.match(html, new RegExp("'" + id + "':\\{creatorBio:"));
-  assert.equal((html.match(/sourceLabel:/g) || []).length, 36, 'Each note should have a source label');
+  assert.equal((html.match(/sourceLabel:/g) || []).length, 43, 'Each note should have a source label');
   for (const marker of ['THE CREATOR','THE MASTERWORK','DID YOU KNOW?','Research source:','trivia-preview']) assert.ok(html.includes(marker), 'Missing editorial UI: ' + marker);
   assert.ok(html.includes('WORK_NOTES[w.id]?.trivia'), 'Trivia should be included in catalogue search');
 });
@@ -70,4 +70,9 @@ test('2027 transition records cover multiple media and have a dynamic expiry sta
   assert.ok(html.includes('Composition only:'));
   for (const id of ['heebie-jeebies','black-bottom-stomp']) assert.ok(html.includes("make2027Recording('" + id + "'"));
   assert.ok(html.includes('data-cat="Audio"'));
+});
+
+test('2027 watchlist includes further Duke-listed films, books and compositions', () => {
+  for (const id of ['dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931']) assert.ok(html.includes("make2027Candidate('" + id + "'"));
+  assert.ok(html.includes("W.find(w=>w.id==='persistence-memory').a['United States'][2]='Moderate'"));
 });
