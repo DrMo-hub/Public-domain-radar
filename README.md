@@ -1,49 +1,60 @@
 # Public Domain Radar
 
-A rights-aware discovery interface for creative works that are already in the public domain, approaching public-domain status, or need jurisdiction-specific verification.
+A jurisdiction-aware discovery app for creative works that are in the public domain, approaching copyright expiry, or require further rights research.
 
-## Features in this starter
-- Responsive discovery UI for literature, music, film and visual art
-- Search, category, region and rights-status filters
-- Work detail modal with source link and rights caveat
-- Upcoming public-domain transition spotlight
-- Explicit distinction between a composition/work and its recording, edition, scan, restoration or adaptation
+## Features
+- Discover curated literature, music, film and visual-art records.
+- Select United States, United Kingdom, European Union or Tunisia to view separate rights assessments.
+- Search titles, creators and subjects; filter by category and status.
+- Save works in the browser.
+- View source links, confidence labels, explanations and upcoming transition dates.
+- Distinguish the underlying work from a particular translation, edition, recording, restoration, photograph or scan.
+- Responsive design; no API key, database or backend configuration required.
 
 ## Run locally
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
 npm install
 npm run dev
 ```
-Open the local URL printed by Vite.
 
-## Build
+## Production build
 ```bash
 npm run build
 npm run preview
 ```
+Vite writes the deployable static site to `dist/`. It can be hosted on any static host.
 
-## Important legal/data model principles
-Copyright status is territorial and depends on work type, publication history, authorship, death dates, publication formalities, restoration rules and other facts. Never label an item universally "free" based only on its age or creator's death date.
+## Import into Google AI Studio
+1. Open [Google AI Studio](https://aistudio.google.com/) and switch to **Build** mode.
+2. In the prompt composer, select **Add files (+)**, then **Import from GitHub**.
+3. Select `DrMo-hub/Public-domain-radar`.
+4. Let AI Studio import the repository and initialize its preview. This is a static Vite application and does not need a Gemini API key.
+5. Review the preview and Code tab. Continue editing here or sync with GitHub.
+6. Use **Publish** when ready. Cloud Run/Google Cloud requirements and charges may apply depending on usage.
 
-A composition and a particular sound recording are separate subject matter. Likewise, a text and a modern translation, annotated edition or scan may have separate rights. Treat the rights status of each digital asset separately from the underlying work.
+Official guide: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
 
-The current sample data is illustrative, not legal advice. In particular, "Check required" means the app intentionally does not claim a definitive status. Before production use, each record needs a jurisdiction, legal basis, source URL, checked date and reviewer/confidence state.
+## Legal and data safeguards
+Copyright status is territorial and fact-specific. It can depend on authorship, death dates, first publication, renewal/formalities, restoration rules, term extensions and exceptions. The app never treats age alone as proof of universal public-domain status.
 
-## Suggested production roadmap
-1. Replace sample records with normalized database entities: Work, Manifestation/Edition, DigitalAsset, Creator, Jurisdiction, RightsAssessment and Source.
-2. Add a country-by-country rules engine with effective dates and versioned legal rules.
-3. Ingest trusted open catalogues (Wikidata for entity resolution; Project Gutenberg, Wikimedia Commons, Europeana, Library of Congress and Internet Archive for discovery links).
-4. Store provenance and per-asset license/rights statements; do not infer that archive availability equals permission to reuse.
-5. Add annual transition jobs and review queues for uncertain cases.
-6. Add tests for edge cases: joint authorship, anonymous works, corporate works, posthumous publication, sound recordings, photographs, government works and restored films.
+A composition is not the same as a recording. A novel is not the same as a modern translation, annotated edition or audiobook. A historic film is not the same as a new restoration or soundtrack. Archive availability does not itself grant permission to reuse a digital file.
 
-## Data source notes
-- Project Gutenberg: https://www.gutenberg.org/
-- Wikimedia Commons: https://commons.wikimedia.org/
-- Europeana: https://www.europeana.eu/
-- Internet Archive: https://archive.org/
-- Library of Congress: https://www.loc.gov/
-- Duke Center for the Study of the Public Domain: https://web.law.duke.edu/cspd/publicdomainday/
+The catalogue is a curated starter set, not a comprehensive global rights database. Confidence labels are editorial indicators, not legal probabilities. The U.S. 2027 entries are expected transitions for eligible 1931 publications whose copyrights were renewed; check the exact publication and renewal record before relying on the date.
+
+Tunisia generally applies a life-plus-50 economic-rights term under Law No. 94-36, as amended. Cinematographic/audiovisual works and photographs have special rules. The app's Tunisia labels are indicative and do not replace checking the current law and the specific asset.
+
+## Sources
+- [Duke Center for the Study of the Public Domain](https://web.law.duke.edu/cspd/publicdomainday/)
+- [U.S. Copyright Office](https://www.copyright.gov/)
+- [WIPO Lex — Tunisia](https://www.wipo.int/wipolex/en/legislation/details/21148)
+- [Project Gutenberg](https://www.gutenberg.org/)
+- [Wikimedia Commons](https://commons.wikimedia.org/)
+- [Europeana](https://www.europeana.eu/)
+- [Library of Congress](https://www.loc.gov/)
+- [Internet Archive](https://archive.org/)
+- [IMSLP](https://imslp.org/)
 
 ## License
-MIT for this starter code. This license does not apply to third-party images, archive records or media linked from the app. Their respective rights statements govern.
+MIT for the application code. This does not apply to third-party media, catalogue records, photographs, scans or recordings. Each linked asset has its own rights statement.
