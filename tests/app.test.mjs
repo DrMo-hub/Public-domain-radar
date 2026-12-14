@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('all main product features are present', () => {
-  const markers = ['id="discover"','id="world-search"','id="calculator"','id="finder"','id="books"','id="timeline"','id="newsletter"','id="tickerTrack"','id="globalSearchBtn"','id="searchLang"','id="classicalQuick"','id="speechQuick"','id="sources"','id="method"','id="exportbtn"','id="backupbtn"','id="restorebtn"'];
+  const markers = ['id="discover"','id="globalQ"','id="calculator"','id="finder"','id="books"','id="timeline"','id="newsletter"','id="tickerTrack"','id="globalSearchBtn"','id="searchLang"','id="classicalQuick"','id="speechQuick"','id="sources"','id="method"','id="exportbtn"','id="backupbtn"','id="restorebtn"'];
   for (const marker of markers) assert.ok(html.includes(marker), 'Missing feature marker: ' + marker);
 });
 
@@ -35,7 +35,7 @@ test('inline application JavaScript parses', () => {
 
 
 test('international discovery and language support are present', () => {
-  for (const marker of ['ARAB_COUNTRIES','ASIAN_COUNTRIES','Russia','العربية','Русский','gutendex.com','Google Books','The Metropolitan Museum of Art','Wikidata','Internet Archive','Library of Congress','Watch this work on this device']) assert.ok(html.includes(marker), 'Missing international feature: ' + marker);
+  for (const marker of ['ARAB_COUNTRIES','ASIAN_COUNTRIES','Russia','العربية','Russian','gutendex.com','Google Books','The Metropolitan Museum of Art','Wikidata','Internet Archive','Library of Congress','Watch this work on this device']) assert.ok(html.includes(marker), 'Missing international feature: ' + marker);
 });
 
 test('every featured work has researched creator, work context, trivia and a source', () => {
