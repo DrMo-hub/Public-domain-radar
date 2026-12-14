@@ -7,7 +7,7 @@ A multilingual, jurisdiction-aware cultural discovery app for literature, music,
 - **25 featured records** across literature, music, film and art. These are examples, not the catalogue limit.
 - **International territory selector** covering the 22 Arab League countries and Asian country and territory selectors, including Russia. Countries without a verified ruleset are deliberately marked **Needs verification** rather than inheriting U.S. or European assumptions.
 - **Russian rights estimator** for ordinary identified-author works using the general life-plus-70 rule. It flags co-authorship, wartime extensions, rehabilitation, anonymous/pseudonymous and posthumous publication issues for manual review.
-- **Federated multilingual search** across Project Gutenberg, Open Library, Internet Archive, Library of Congress, Wikimedia Commons and Wikidata. Search can be entered in Arabic, Russian, English and other source-supported languages.
+- **Federated multilingual search** across Project Gutenberg, Open Library, Google Books, Internet Archive, Library of Congress, Wikimedia Commons, Wikidata and The Metropolitan Museum of Art. Search can be entered in Arabic, Russian, English and other source-supported languages.
 - **Live autocomplete** for the featured catalogue and Open Library bibliographic suggestions.
 - **Rolling transition ticker** that surfaces upcoming featured-record estimates for the selected territory, alongside reminders that expiry dates and legal triggers differ.
 - **Wikimedia Commons file-level media finder** for audio, video and images explicitly labelled Public Domain or CC0, with preview controls. Quick searches are provided for classical recordings and historical speeches. Media does not autoplay; users must press play.
@@ -77,6 +77,8 @@ GitHub Actions is configured to run the Node test suite and Vite production buil
 - [Library of Congress API](https://www.loc.gov/apis/)
 - [Wikimedia Commons API](https://commons.wikimedia.org/w/api.php)
 - [Wikidata API](https://www.wikidata.org/w/api.php)
+- [Google Books API](https://developers.google.com/books/docs/v1/using)
+- [The Metropolitan Museum of Art Collection API](https://metmuseum.github.io/)
 
 ## License
 MIT for the application code only. Third-party records, media, images, scans and recordings retain their own terms.
