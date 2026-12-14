@@ -51,7 +51,7 @@ test('saved catalogue CSV export includes the new editorial fields', () => {
 });
 
 test('every literal DOM lookup points to an existing interface element', () => {
-  const ids = new Set([...html.matchAll(/\\bid=[\"']([^\"']+)[\"']/g)].map(match => match[1]));
-  const refs = new Set([...html.matchAll(/\\$\\('([^']+)'\\)/g)].map(match => match[1]));
+  const ids = new Set([...html.matchAll(/\bid=[\"']([^\"']+)[\"']/g)].map(match => match[1]));
+  const refs = new Set([...html.matchAll(/\$\('([^']+)'\)/g)].map(match => match[1]));
   for (const id of refs) assert.ok(ids.has(id) || id === 'modalsave', 'Missing DOM element referenced by application: ' + id);
 });
