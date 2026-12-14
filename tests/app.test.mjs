@@ -37,3 +37,11 @@ test('inline application JavaScript parses', () => {
 test('international discovery and language support are present', () => {
   for (const marker of ['ARAB_COUNTRIES','ASIAN_COUNTRIES','Russia','العربية','Русский','gutendex.com','Google Books','The Metropolitan Museum of Art','Wikidata','Internet Archive','Library of Congress','Watch this work on this device']) assert.ok(html.includes(marker), 'Missing international feature: ' + marker);
 });
+
+test('every featured work has researched creator, work context, trivia and a source', () => {
+  const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna'];
+  for (const id of ids) assert.match(html, new RegExp("'" + id + "':\\{creatorBio:"));
+  assert.equal((html.match(/sourceLabel:/g) || []).length, 25, 'Each note should have a source label');
+  for (const marker of ['THE CREATOR','THE MASTERWORK','DID YOU KNOW?','Research source:','trivia-preview']) assert.ok(html.includes(marker), 'Missing editorial UI: ' + marker);
+  assert.ok(html.includes('WORK_NOTES[w.id]?.trivia'), 'Trivia should be included in catalogue search');
+});
