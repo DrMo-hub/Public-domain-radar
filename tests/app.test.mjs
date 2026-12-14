@@ -104,3 +104,18 @@ test('2027 Public Domain Day countdown is calculated from the current local date
   assert.ok(html.includes('U.S. Public Domain Day is today.'));
   assert.ok(html.includes('The 2027 transition date has passed'));
 });
+
+test('sliding navigation menu covers every major site section', () => {
+  for (const marker of ['id="menuOpen"','id="siteDrawer"','id="drawerScrim"','id="menuClose"','#discover','#world-search','#calculator','#finder','#books','#newsletter','#timeline','#sources','#method','aria-expanded="false"','aria-hidden="true"']) {
+    assert.ok(html.includes(marker), 'Missing navigation feature: ' + marker);
+  }
+  assert.ok(html.includes('drawer.classList.add(\'open\')'));
+  assert.ok(html.includes('drawer.classList.remove(\'open\')'));
+  assert.ok(html.includes('e.key===\'Escape\''));
+});
+
+test('language preference is persistent, RTL-aware and synchronized with catalogue search', () => {
+  for (const marker of ['id="uiLanguage"','id="drawerLanguage"','value="en">English','value="fr">Français','value="ar">العربية','value="ru">Русский','cca-language','document.documentElement.dir=lang===\'ar\'?\'rtl\':\'ltr\'','localStorage.setItem(\'cca-language\',lang)','search.value=lang','data-i18n="language"']) {
+    assert.ok(html.includes(marker), 'Missing language preference feature: ' + marker);
+  }
+});
