@@ -15,7 +15,7 @@ test('all main product features are present', () => {
 test('curated catalogue and expanded collection are present', () => {
   const ids = ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker','war-and-peace','crime-punishment','eugene-onegin','muqaddimah','kitab-al-hayawan','kalila-dimna','dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory'];
   for (const id of ids) {
-    assert.ok(html.includes("id:'" + id + "'") || html.includes("makeLifeRecord('" + id + "'"), 'Missing catalogue item: ' + id);
+    assert.ok(html.includes("id:'" + id + "'") || html.includes("makeLifeRecord('" + id + "'") || html.includes("make2027Candidate('" + id + "'"), 'Missing catalogue item: ' + id);
   }
 });
 
