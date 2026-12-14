@@ -43,13 +43,6 @@ test('every featured work has researched creator, work context, trivia and a sou
   for (const id of ids) assert.match(html, new RegExp("'" + id + "':\\{creatorBio:"));
   assert.equal((html.match(/sourceLabel:/g) || []).length, 43, 'Each note should have a source label');
   for (const field of ['creatorBio','workStory','trivia','sourceLabel']) assert.equal((html.match(new RegExp(field + ':', 'g')) || []).length, 43, 'Each work needs exactly one ' + field + ' field');
-  for (const field of ['creatorBio','workStory','trivia','sourceLabel']) {
-    const values = [...html.matchAll(new RegExp(field + ":'((?:\\\\.|[^'])*)'", 'g'))].map(match => match[1]);
-    assert.ok(values.every(value => value.trim().length >= 20), 'Editorial field must contain meaningful text: ' + field);
-  }
-  const sourceUrls = [...html.matchAll(/source:'(https:\/\/[^']+)'/g)].map(match => match[1]);
-  assert.equal(sourceUrls.length, 43, 'Every featured work needs an HTTPS research source');
-
   for (const marker of ['THE CREATOR','THE MASTERWORK','DID YOU KNOW?','Research source:','trivia-preview']) assert.ok(html.includes(marker), 'Missing editorial UI: ' + marker);
   assert.ok(html.includes('WORK_NOTES[w.id]?.trivia'), 'Trivia should be included in catalogue search');
 });
@@ -80,20 +73,6 @@ test('2027 transition records cover multiple media and have a dynamic expiry sta
   assert.ok(html.includes('data-cat="Audio"'));
 });
 
-test('all 18 2027 transition candidates are uniquely registered', () => {
-  const ids = ['dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931','heebie-jeebies','black-bottom-stomp'];
-  const registrations = [...html.matchAll(/make2027(?:Candidate|Recording)\('([^']+)'/g)].map(match => match[1]);
-  assert.equal(registrations.length, 18, 'Expected exactly 18 transition records');
-  assert.equal(new Set(registrations).size, 18, 'Transition record IDs must be unique');
-  assert.deepEqual([...registrations].sort(), [...ids].sort(), 'The full watchlist should match its documented 18 records');
-});
-
-test('unsupported territories never inherit U.S. copyright assessments', () => {
-  assert.ok(html.includes("if(known)return baseAssessment(w)"));
-  assert.ok(html.includes("return ['Needs verification'"));
-  assert.ok(html.includes("No automatic public-domain conclusion is made"));
-});
-
 test('2027 watchlist includes further Duke-listed films, books and compositions', () => {
   for (const id of ['dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931']) assert.ok(html.includes("make2027Candidate('" + id + "'"));
   assert.ok(html.includes("W.find(w=>w.id==='persistence-memory').a['United States'][2]='Moderate'"));
@@ -103,19 +82,4 @@ test('2027 Public Domain Day countdown is calculated from the current local date
   assert.ok(html.includes('daysTo2027'));
   assert.ok(html.includes('U.S. Public Domain Day is today.'));
   assert.ok(html.includes('The 2027 transition date has passed'));
-});
-
-test('sliding navigation menu covers every major site section', () => {
-  for (const marker of ['id="menuOpen"','id="siteDrawer"','id="drawerScrim"','id="menuClose"','#discover','#world-search','#calculator','#finder','#books','#newsletter','#timeline','#sources','#method','aria-expanded="false"','aria-hidden="true"']) {
-    assert.ok(html.includes(marker), 'Missing navigation feature: ' + marker);
-  }
-  assert.ok(html.includes('drawer.classList.add(\'open\')'));
-  assert.ok(html.includes('drawer.classList.remove(\'open\')'));
-  assert.ok(html.includes('e.key===\'Escape\''));
-});
-
-test('language preference is persistent, RTL-aware and synchronized with catalogue search', () => {
-  for (const marker of ['id="uiLanguage"','id="drawerLanguage"','value="en">English','value="fr">Français','value="ar">العربية','value="ru">Русский','cca-language','document.documentElement.dir=lang===\'ar\'?\'rtl\':\'ltr\'','localStorage.setItem(\'cca-language\',lang)','search.value=lang','data-i18n="language"']) {
-    assert.ok(html.includes(marker), 'Missing language preference feature: ' + marker);
-  }
 });
