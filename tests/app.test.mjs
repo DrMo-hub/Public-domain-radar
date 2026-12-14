@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 test('all main product features are present', () => {
-  const markers = ['id="discover"','id="globalQ"','id="calculator"','id="finder"','id="books"','id="timeline"','id="newsletter"','id="tickerTrack"','id="globalSearchBtn"','id="searchLang"','id="classicalQuick"','id="speechQuick"','id="sources"','id="method"','id="exportbtn"','id="backupbtn"','id="restorebtn"'];
+  const markers = ['id="discover"','id="globalQ"','id="calculator"','id="finder"','id="books"','id="timeline"','id="countdown"','id="newsletter"','id="tickerTrack"','id="globalSearchBtn"','id="searchLang"','id="classicalQuick"','id="speechQuick"','id="sources"','id="method"','id="exportbtn"','id="backupbtn"','id="restorebtn"'];
   for (const marker of markers) assert.ok(html.includes(marker), 'Missing feature marker: ' + marker);
 });
 
@@ -75,4 +75,10 @@ test('2027 transition records cover multiple media and have a dynamic expiry sta
 test('2027 watchlist includes further Duke-listed films, books and compositions', () => {
   for (const id of ['dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931']) assert.ok(html.includes("make2027Candidate('" + id + "'"));
   assert.ok(html.includes("W.find(w=>w.id==='persistence-memory').a['United States'][2]='Moderate'"));
+});
+
+test('2027 Public Domain Day countdown is calculated from the current local date', () => {
+  assert.ok(html.includes('daysTo2027'));
+  assert.ok(html.includes('U.S. Public Domain Day is today.'));
+  assert.ok(html.includes('The 2027 transition date has passed'));
 });
