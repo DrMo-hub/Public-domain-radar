@@ -1,16 +1,42 @@
-# Public Domain Radar
+# ChronoCulture Atlas — Public Domain Radar
 
-A responsive, jurisdiction-aware discovery app for creative works that are in the public domain, approaching copyright expiry, or require further rights research.
+A multilingual, jurisdiction-aware cultural discovery app for literature, music, film, visual art and historical media. The product name **ChronoCulture Atlas** distinguishes this project from other sites using “Public Domain Radar”.
 
-## Product features
-- **19 curated records** across literature, music, film and visual art, with territory-specific notes for the United States, United Kingdom, European Union and Tunisia.
-- **Jurisdiction-aware catalogue** with title / creator search, category and status filters, saved works and detailed rights notes.
-- **Rights-term estimator** for common life-plus-term and publication-term scenarios. It asks for publication, creation, death and U.S. renewal facts, and flags cases that need further research rather than pretending missing facts are known.
-- **Live Wikimedia Commons finder** for images, audio and video files whose file pages explicitly state Public Domain or CC0. It displays the file-level source page and, when available, previews the media.
-- **Open Library search** for book metadata, author names, cover thumbnails and first catalogue year. These records are deliberately labelled “rights not verified”.
-- **Personal collection tools**: save works, export saved records as CSV, download a JSON backup and restore a backup.
-- **Upcoming transition tracker** that updates the year display and adjusts the 1931 U.S. sample records after the January 2027 transition.
-- Responsive dark editorial design; no API key, database or backend configuration required.
+## Current features
+- **19 featured records** across literature, music, film and art. These are examples, not the catalogue limit.
+- **International territory selector** covering the 22 Arab League countries and Asian sovereign states, including Russia. Countries without a verified ruleset are deliberately marked **Needs verification** rather than inheriting U.S. or European assumptions.
+- **Russian rights estimator** for ordinary identified-author works using the general life-plus-70 rule. It flags co-authorship, wartime extensions, rehabilitation, anonymous/pseudonymous and posthumous publication issues for manual review.
+- **Federated multilingual search** across Project Gutenberg, Open Library, Internet Archive, Library of Congress, Wikimedia Commons and Wikidata. Search can be entered in Arabic, Russian, English and other source-supported languages.
+- **Live autocomplete** for the featured catalogue and Open Library bibliographic suggestions.
+- **Rolling transition ticker** that surfaces upcoming featured-record estimates for the selected territory, alongside reminders that expiry dates and legal triggers differ.
+- **Wikimedia Commons file-level media finder** for audio, video and images explicitly labelled Public Domain or CC0, with preview controls. Quick searches are provided for classical recordings and historical speeches. Media does not autoplay; users must press play.
+- **Local work alerts** saved in the browser for selected works. These are not push/email notifications and require the user to revisit the site.
+- **GitHub project follow link** for release updates. A true email newsletter is not connected yet: it needs a provider, verified sender domain, privacy policy and subscription endpoint.
+- Save works, export CSV, download/restore JSON backup, and a conservative rights-term estimator.
+
+## Connected catalogues and limitations
+This is a **federated search across selected public APIs**, not a search engine for every website on the internet. Search results depend on each provider's API, language coverage, availability, rate limits and CORS policy. A source may be unavailable or return incomplete metadata.
+
+The application does not crawl paywalls, bypass access controls, or use hidden-service/onion sources. Source transparency and provenance are essential for checking copyright and authenticity; hidden services cannot be treated as reliable legal-rights evidence. All source links remain visible.
+
+The catalogue results are discovery leads, not legal determinations. A catalogue record, download link, “free” label, or public-domain label on one layer does not automatically clear the underlying composition, performance, sound recording, translation, edition, scan, restoration or photograph. Check the exact asset and the law of the country where it will be used.
+
+## Languages and territories
+The search interface accepts Arabic and Russian queries, and the Wikidata adapter uses the selected search language. Some providers have much stronger metadata in English than in Arabic or Russian; multilingual results will therefore vary by source. The country selector includes Arab and Asian jurisdictions, but only the U.S., UK, EU, Tunisia and a limited Russian general rule have implemented screening logic. Other countries intentionally return “Needs verification” until their legislation and exceptions are researched and encoded.
+
+## Automation and machine learning
+The current application is a static TypeScript/Vite front end with live API adapters, basic result normalization, deduplication and source-aware ranking/display. It does **not** yet run a trained machine-learning model or a background web crawler. Claiming otherwise would be misleading.
+
+A safe production ingestion system should be a separate server-side TypeScript service:
+1. scheduled connectors fetch metadata only from documented APIs and permitted datasets;
+2. normalize multilingual titles, creators, dates, identifiers and source links;
+3. deduplicate records using identifiers and fuzzy title/creator matching;
+4. retain raw source snapshots and a provenance trail;
+5. calculate candidate expiry dates using versioned country rules;
+6. route uncertain records to human review;
+7. publish a cached search index to the static front end.
+
+Machine learning can later assist with entity resolution, language detection, classification and duplicate detection. It should **never independently declare a work public domain**. Rights decisions must remain explainable, sourced and subject to human verification. TypeScript is retained because it is practical for browser and Node services; adding an unrelated “new language” would not make the system more adaptable.
 
 ## Run locally
 Requires Node.js 20.19+ or 22.12+.
@@ -28,40 +54,28 @@ npm run build
 npm run preview
 ```
 
-The Node test suite checks that the main features and catalogue records exist and that the inline application JavaScript parses. GitHub Actions runs the tests and production build on pushes and pull requests. Vite writes the deployable static site to `dist/`; it can be hosted on any static web host.
+GitHub Actions is configured to run the Node test suite and Vite production build on pushes and pull requests. Vite writes the deployable site to `dist/`.
 
 ## Import into Google AI Studio
 1. Open [Google AI Studio Build](https://aistudio.google.com/apps).
-2. In the prompt composer, select **Add files (+)**, then **Import from GitHub**.
+2. Select **Add files (+)**, then **Import from GitHub**.
 3. Select `DrMo-hub/Public-domain-radar`.
-4. Let AI Studio import the repository and initialize its preview. This static Vite application does not need a Gemini API key.
-5. Review the preview and Code tab. Continue editing in AI Studio or sync changes with GitHub.
-6. Use **Publish** when ready. Cloud Run / Google Cloud requirements and charges may apply depending on usage.
+4. Preview and continue editing. This static app does not need a Gemini API key.
+5. Publishing through Cloud Run / Google Cloud may involve billing.
 
-Official guide: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
-
-## Legal and data safeguards
-Copyright status is territorial and fact-specific. It can depend on authorship, death dates, first publication, renewal/formalities, restoration rules, term extensions, special categories and exceptions. The catalogue is a curated discovery set, not a comprehensive global rights database. Editorial confidence labels are not legal probabilities.
-
-A composition is not a recording. A novel is not a modern translation, annotated edition or audiobook. A historic painting is not the same thing as a museum photograph or scan. A film may have separately protected restoration, soundtrack or colourisation contributions. Archive availability does not itself grant permission to reuse a digital file.
-
-The rights estimator is an educational screening tool only. It does not search renewal records, determine foreign restoration, resolve joint authorship, evaluate contracts, moral rights, exceptions, or establish the rights in a particular digital object. Its simplified rules are not suitable for every category or every historical period. Always inspect the legal source and the exact item before relying on an estimate.
-
-The live Wikimedia Commons finder only filters for an explicit Public Domain or CC0 metadata label. Contributor metadata can be incomplete or wrong. CC0 is a waiver, not the same legal mechanism as copyright expiry. Open Library provides bibliographic metadata, not reuse permissions.
-
-Tunisia generally provides a life-plus-50 economic-rights term for ordinary identified-author works. The amended law includes specific terms for audiovisual works and photographs. The calculator separates those categories and still requires the legally relevant date. See WIPO Lex for the law and amendments.
-
-## Primary references
+## Legal references
 - [U.S. Copyright Office — duration FAQ](https://www.copyright.gov/help/faq/faq-duration.html)
-- [U.S. Copyright Act — 17 U.S.C. § 302](https://www.copyright.gov/title17/92chap3.html)
 - [EU Copyright Term Directive 2006/116/EC](https://eur-lex.europa.eu/eli/dir/2006/116/oj)
 - [WIPO Lex — Tunisia, Law No. 94-36 as amended](https://www.wipo.int/wipolex/en/legislation/details/21148)
+- [Rospatent — Civil Code of the Russian Federation, Part IV](https://rospatent.gov.ru/en/documents/grazhdanskiy-kodeks-rossiyskoy-federacii-chast-chetvertaya), especially Article 1281 (term) and Article 1282 (public domain). Article 1281 includes life-plus-70, anonymous/pseudonymous and posthumous publication rules, rehabilitation provisions and a possible four-year Great Patriotic War extension.
+- [WIPO Lex — Russian Federation, Civil Code Part IV](https://www.wipo.int/wipolex/en/legislation/details/17026)
 - [Duke Center for the Study of the Public Domain](https://web.law.duke.edu/cspd/publicdomainday/)
-- [Wikimedia Commons](https://commons.wikimedia.org/)
-- [Open Library Search API](https://openlibrary.org/developers/api)
 - [Project Gutenberg](https://www.gutenberg.org/)
-- [Internet Archive](https://archive.org/)
-- [IMSLP](https://imslp.org/)
+- [Open Library Search API](https://openlibrary.org/developers/api)
+- [Internet Archive Advanced Search](https://archive.org/advancedsearch.php)
+- [Library of Congress API](https://www.loc.gov/apis/)
+- [Wikimedia Commons API](https://commons.wikimedia.org/w/api.php)
+- [Wikidata API](https://www.wikidata.org/w/api.php)
 
 ## License
-MIT for the application code. This does not apply to third-party media, catalogue records, photographs, scans or recordings. Each linked asset has its own rights statement.
+MIT for the application code only. Third-party records, media, images, scans and recordings retain their own terms.
