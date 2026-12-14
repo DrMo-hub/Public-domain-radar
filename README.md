@@ -3,7 +3,8 @@
 A multilingual, jurisdiction-aware cultural discovery app for literature, music, film, visual art and historical media. The product name **ChronoCulture Atlas** distinguishes this project from other sites using “Public Domain Radar”.
 
 ## Current features
-- **19 featured records** across literature, music, film and art. These are examples, not the catalogue limit.
+- Featured Arabic-language classics include *المقدمة*, *كتاب الحيوان* and *كليلة ودمنة*. Russian-language classics include *Война и мир*, *Преступление и наказание* and *Евгений Онегин*. These original-language records help demonstrate Arabic and Russian search; modern translations and editions remain separate rights layers.
+- **25 featured records** across literature, music, film and art. These are examples, not the catalogue limit.
 - **International territory selector** covering the 22 Arab League countries and Asian sovereign states, including Russia. Countries without a verified ruleset are deliberately marked **Needs verification** rather than inheriting U.S. or European assumptions.
 - **Russian rights estimator** for ordinary identified-author works using the general life-plus-70 rule. It flags co-authorship, wartime extensions, rehabilitation, anonymous/pseudonymous and posthumous publication issues for manual review.
 - **Federated multilingual search** across Project Gutenberg, Open Library, Internet Archive, Library of Congress, Wikimedia Commons and Wikidata. Search can be entered in Arabic, Russian, English and other source-supported languages.
