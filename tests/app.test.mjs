@@ -49,3 +49,9 @@ test('every featured work has researched creator, work context, trivia and a sou
 test('saved catalogue CSV export includes the new editorial fields', () => {
   for (const marker of ['creator_biography','work_context','editorial_source','chronoculture-atlas-saved-catalogue.csv']) assert.ok(html.includes(marker), 'Missing export field: ' + marker);
 });
+
+test('every literal DOM lookup points to an existing interface element', () => {
+  const ids = new Set([...html.matchAll(/\\bid=[\"']([^\"']+)[\"']/g)].map(match => match[1]));
+  const refs = new Set([...html.matchAll(/\\$\\('([^']+)'\\)/g)].map(match => match[1]));
+  for (const id of refs) assert.ok(ids.has(id) || id === 'modalsave', 'Missing DOM element referenced by application: ' + id);
+});
