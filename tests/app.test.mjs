@@ -45,3 +45,7 @@ test('every featured work has researched creator, work context, trivia and a sou
   for (const marker of ['THE CREATOR','THE MASTERWORK','DID YOU KNOW?','Research source:','trivia-preview']) assert.ok(html.includes(marker), 'Missing editorial UI: ' + marker);
   assert.ok(html.includes('WORK_NOTES[w.id]?.trivia'), 'Trivia should be included in catalogue search');
 });
+
+test('saved catalogue CSV export includes the new editorial fields', () => {
+  for (const marker of ['creator_biography','work_context','editorial_source','chronoculture-atlas-saved-catalogue.csv']) assert.ok(html.includes(marker), 'Missing export field: ' + marker);
+});
