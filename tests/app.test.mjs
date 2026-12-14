@@ -75,7 +75,7 @@ test('2027 transition records cover multiple media and have a dynamic expiry sta
 
 test('all 18 2027 transition candidates are uniquely registered', () => {
   const ids = ['dracula-1931','frankenstein-1931','city-lights','m-1931','sittaford-mystery','all-of-me','as-time-goes-by','minnie-the-moocher','persistence-memory','dr-jekyll-1931','public-enemy-1931','monkey-business-1931','good-earth-1931','glass-key-1931','joy-of-cooking-1931','mood-indigo-1931','heebie-jeebies','black-bottom-stomp'];
-  const registrations = [...html.matchAll(/make2027(?:Candidate|Recording)\\('([^']+)'/g)].map(match => match[1]);
+  const registrations = [...html.matchAll(/make2027(?:Candidate|Recording)\('([^']+)'/g)].map(match => match[1]);
   assert.equal(registrations.length, 18, 'Expected exactly 18 transition records');
   assert.equal(new Set(registrations).size, 18, 'Transition record IDs must be unique');
   assert.deepEqual([...registrations].sort(), [...ids].sort(), 'The full watchlist should match its documented 18 records');
