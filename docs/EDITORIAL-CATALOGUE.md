@@ -19,7 +19,7 @@ Each profile contains:
 
 ## Coverage
 
-The notes cover literature in English, Arabic and Russian; classical compositions and ballet; silent and sound-era cinema; painting; and sculpture. Eleven additional notes cover selected U.S. works entering the public domain in 2027, including films, a detective novel, popular songs, a Surrealist painting and two 1926 sound recordings. The Arabic and Russian records are included in their original-language context, while translations and modern editorial contributions remain separate rights layers.
+The notes cover literature in English, Arabic and Russian; classical compositions and ballet; silent and sound-era cinema; audio recordings; painting; and sculpture. Eleven additional notes cover selected U.S. works entering the public domain in 2027, including films, a detective novel, popular songs, a Surrealist painting (flagged for publication-history verification) and two 1926 sound recordings. The Arabic and Russian records are included in their original-language context, while translations and modern editorial contributions remain separate rights layers.
 
 ## Updating the notes
 
