@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+test('all main product features are present', () => {
+  for (const marker of ['id="discover"','id="calculator"','id="finder"','id="books"','id="timeline"','id="sources"','id="method"','id="exportbtn"','id="backupbtn"','id="restorebtn"']) {
+    assert.ok(html.includes(marker), `Missing feature marker: ${marker}`);
+  }
+});
+
+test('curated catalogue and expanded collection are present', () => {
+  for (const id of ['gatsby','oz','beethoven','moon','waves','earth','night','pride','frankenstein','alice','sherlock','time-machine','jungle-book','four-seasons','swan-lake','gymnopedies','starry-night','great-wave','thinker']) {
+    assert.ok(html.includes(`id:'${id}'`) || html.includes(`makeLifeRecord('${id}'`), `Missing catalogue item: ${id}`);
+  }
+});
+
+test('inline application JavaScript parses', () => {
+  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  assert.ok(scripts.length > 0, 'No application script found');
+  const dir = mkdtempSync(join(tmpdir(), 'pdr-test-'));
+  const file = join(dir, 'app.js');
+  try {
+    writeFileSync(file, scripts.at(-1)[1]);
+    const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
