@@ -55,3 +55,10 @@ test('every literal DOM lookup points to an existing interface element', () => {
   const refs = new Set([...html.matchAll(/\$\('([^']+)'\)/g)].map(match => match[1]));
   for (const id of refs) assert.ok(ids.has(id) || id === 'modalsave', 'Missing DOM element referenced by application: ' + id);
 });
+
+test('backup metadata uses the current brand and keeps legacy restore compatibility', () => {
+  assert.ok(html.includes('chronoculture-atlas-backup.json'));
+  assert.ok(html.includes("app:'ChronoCulture Atlas'"));
+  assert.ok(html.includes('earlier Public Domain Radar JSON backup'));
+  assert.ok(html.includes('data.savedIds'));
+});
