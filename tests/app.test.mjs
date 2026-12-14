@@ -43,6 +43,13 @@ test('every featured work has researched creator, work context, trivia and a sou
   for (const id of ids) assert.match(html, new RegExp("'" + id + "':\\{creatorBio:"));
   assert.equal((html.match(/sourceLabel:/g) || []).length, 43, 'Each note should have a source label');
   for (const field of ['creatorBio','workStory','trivia','sourceLabel']) assert.equal((html.match(new RegExp(field + ':', 'g')) || []).length, 43, 'Each work needs exactly one ' + field + ' field');
+  for (const field of ['creatorBio','workStory','trivia','sourceLabel']) {
+    const values = [...html.matchAll(new RegExp(field + ":'((?:\\\\.|[^'])*)'", 'g'))].map(match => match[1]);
+    assert.ok(values.every(value => value.trim().length >= 20), 'Editorial field must contain meaningful text: ' + field);
+  }
+  const sourceUrls = [...html.matchAll(/source:'(https:\/\/[^']+)'/g)].map(match => match[1]);
+  assert.equal(sourceUrls.length, 43, 'Every featured work needs an HTTPS research source');
+
   for (const marker of ['THE CREATOR','THE MASTERWORK','DID YOU KNOW?','Research source:','trivia-preview']) assert.ok(html.includes(marker), 'Missing editorial UI: ' + marker);
   assert.ok(html.includes('WORK_NOTES[w.id]?.trivia'), 'Trivia should be included in catalogue search');
 });
