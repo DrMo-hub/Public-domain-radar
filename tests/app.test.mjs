@@ -35,5 +35,5 @@ test('inline application JavaScript parses', () => {
 
 
 test('international discovery and language support are present', () => {
-  for (const marker of ['ARAB_COUNTRIES','ASIAN_COUNTRIES','Russia','العربية','Русский','gutendex.com','Wikidata','Internet Archive','Library of Congress','Alert me about this work']) assert.ok(html.includes(marker), 'Missing international feature: ' + marker);
+  for (const marker of ['ARAB_COUNTRIES','ASIAN_COUNTRIES','Russia','العربية','Русский','gutendex.com','Google Books','The Metropolitan Museum of Art','Wikidata','Internet Archive','Library of Congress','Alert me about this work']) assert.ok(html.includes(marker), 'Missing international feature: ' + marker);
 });
